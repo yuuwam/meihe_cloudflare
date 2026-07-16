@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美禾视觉｜跨境电商视觉内容解决方案公司</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{
+      font-family: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+    }
+    ::-webkit-scrollbar{width:6px;height:6px}
+    ::-webkit-scrollbar-track{background:#020617}
+    ::-webkit-scrollbar-thumb{background:#334155;border-radius:99px}
+    .gradient-bg{
+      background:
+        radial-gradient(circle at top right, rgba(99,102,241,.18), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(20,184,166,.14), transparent 40%),
+        radial-gradient(circle at 45% 15%, rgba(249,115,22,.06), transparent 28%),
+        #020617;
+    }
+    .glass{
+      background:rgba(15,23,42,.72);
+      backdrop-filter:blur(18px);
+      border:1px solid rgba(51,65,85,.86);
+    }
+    .soft-card{
+      background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(15,23,42,.74));
+      border:1px solid rgba(51,65,85,.88);
+      box-shadow:0 28px 70px rgba(0,0,0,.22);
+    }
+    .hero-grid{
+      background-image:
+        linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px);
+      background-size:32px 32px;
+    }
+    .line-clamp-2{
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .line-clamp-3{
+      display:-webkit-box;
+      -webkit-line-clamp:3;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .fade-in{animation:fadeIn .28s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  </style>
+</head>
+<body class="gradient-bg text-slate-100 antialiased min-h-screen">
+
+<div id="app">
+  <!-- 全局角色切换 -->
+  <div class="sticky top-0 z-50 border-b border-indigo-500/30 bg-slate-950/90 backdrop-blur-xl shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <span class="relative flex h-3 w-3">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+        </span>
+        <p class="text-xs md:text-sm text-slate-300">
+          <span class="font-black text-indigo-400">美禾视觉官网系统</span>
+          <span class="text-slate-500"> · </span>
+          前台浏览、套餐下单、扫码支付、自动建单、后台派单全流程演示
+        </p>
+      </div>
+      <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-700">
+        <button onclick="switchRole('client')" id="role-client" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow">买家前台</button>
+        <button onclick="switchRole('admin')" id="role-admin" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white">后台管理</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed right-6 bottom-6 z-[80] max-w-md bg-slate-900 border border-indigo-500/40 rounded-2xl shadow-2xl p-4">
+    <div class="flex gap-3 items-start">
+      <div class="h-9 w-9 rounded-xl bg-indigo-500/15 text-indigo-300 grid place-items-center font-black">i</div>
+      <div>
+        <div class="text-sm font-black text-white">系统通知</div>
+        <div id="toast-text" class="text-xs text-slate-300 mt-1 leading-relaxed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 前台 -->
+  <section id="client-view">
+    <header class="sticky top-[58px] z-40 bg-slate-950/75 backdrop-blur-xl border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="h-11 w-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-teal-400 text-slate-950 grid place-items-center font-black text-xl">M</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-black tracking-tight text-white">美禾视觉</h1>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-bold">跨境视觉</span>
+            </div>
+            <p class="text-[10px] text-slate-400">拍摄 / AI制图 / 3D建模 / 渲染 / 亚马逊设计 / 产品视频</p>
+          </div>
+        </div>
+        <nav id="client-nav" class="flex flex-wrap items-center justify-center gap-1.5"></nav>
+      </div>
+    </header>
+    <main id="client-main" class="max-w-7xl mx-auto px-4 py-8"></main>
+  </section>
+
+  <!-- 后台 -->
+  <section id="admin-view" class="hidden max-w-7xl mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-6 mb-8">
+      <div>
+        <h2 class="text-2xl font-black text-white flex items-center gap-2">
+          <span class="px-2 py-0.5 text-xs bg-indigo-600 text-white rounded font-bold">ADMIN</span>
+          设计公司后台运营控制中心
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">管理服务套餐、案例、客户订单、项目进度与付款状态。</p>
+      </div>
+      <div id="admin-nav" class="flex flex-wrap gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800"></div>
+    </div>
+    <div id="admin-main"></div>
+  </section>
+</div>
+
+<!-- 需求表弹窗 -->
+<div id="brief-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden">
+    <div class="p-6 border-b border-slate-800 flex justify-between items-start">
+      <div>
+        <h3 class="text-xl font-black text-white">填写产品设计简报</h3>
+        <p id="brief-subtitle" class="text-xs text-slate-400 mt-1"></p>
+      </div>
+      <button onclick="closeBrief()" class="h-8 w-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white">✕</button>
+    </div>
+    <form onsubmit="submitBrief(event)" class="p-6 space-y-4 text-xs">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <label class="space-y-1">
+          <span class="text-slate-400">产品名称 *</span>
+          <input id="brief-product" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white outline-none focus:border-indigo-500" placeholder="例如：户外藤编沙发套装" />
+        </label>
+        <label class="space-y-1">
+          <span class="text-slate-400">销售平台</span>
+          <select id="brief-platform" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white outline-none focus:border-indigo-500">
+            <option>Amazon / 亚马逊</option>
+            <option>TikTok Shop</option>
+            <option>Shopify 独立站</option>
+            <option>Walmart</option>
+          </select>
+        </label>
+      </div>
+      <label class="space-y-1 block">
+        <span class="text-slate-400">产品链接 / 竞品链接</span>
+        <input id="brief-link" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white outline-none focus:border-indigo-500" placeholder="https://www.amazon.com/dp/..." />
+      </label>
+      <label class="space-y-1 block">
+        <span class="text-slate-400">核心卖点</span>
+        <textarea id="brief-points" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white outline-none focus:border-indigo-500" placeholder="产品材质、功能、尺寸、适合场景、和竞品区别"></textarea>
+      </label>
+      <label class="space-y-1 block">
+        <span class="text-slate-400">期望风格 / 参考方向</span>
+        <textarea id="brief-style" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white outline-none focus:border-indigo-500" placeholder="例如：高端黑金、科技蓝、自然户外、北欧家居、儿童可爱风"></textarea>
+      </label>
+      <div class="p-5 bg-slate-950 border-2 border-dashed border-slate-800 rounded-2xl text-center">
+        <p id="upload-state" class="text-slate-400">上传产品图片、说明书、CAD/STP文件、包装图、参考图</p>
+        <button type="button" onclick="mockUpload()" class="mt-3 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">模拟上传资料包</button>
+      </div>
+      <div class="pt-4 border-t border-slate-800 flex justify-between items-center">
+        <div class="text-slate-400">结算金额：<b id="brief-price" class="text-white text-lg">¥0</b></div>
+        <button class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black">保存并前往扫码支付</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 支付弹窗 -->
+<div id="pay-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl text-center space-y-6">
+    <div>
+      <h3 class="text-lg font-black text-white">支付宝 / 微信扫码支付</h3>
+      <p id="pay-title" class="text-xs text-slate-400 mt-2"></p>
+      <p id="pay-price" class="text-3xl font-black text-emerald-400 mt-3"></p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="bg-white rounded-2xl p-4">
+        <div class="h-32 w-32 mx-auto bg-emerald-50 border border-emerald-100 grid grid-cols-5 gap-1 p-2">
+          <span class="bg-emerald-700"></span><span class="bg-slate-900"></span><span></span><span class="bg-slate-900"></span><span class="bg-emerald-700"></span>
+          <span class="bg-slate-900"></span><span class="bg-emerald-700"></span><span class="bg-slate-900"></span><span class="bg-emerald-700"></span><span></span>
+          <span></span><span class="bg-slate-900"></span><span class="bg-emerald-600"></span><span></span><span class="bg-slate-900"></span>
+          <span class="bg-slate-900"></span><span></span><span class="bg-slate-900"></span><span class="bg-emerald-700"></span><span class="bg-slate-900"></span>
+          <span class="bg-emerald-700"></span><span class="bg-slate-900"></span><span></span><span class="bg-slate-900"></span><span class="bg-emerald-700"></span>
+        </div>
+        <p class="text-slate-900 text-xs font-black mt-3">微信支付</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4">
+        <div class="h-32 w-32 mx-auto bg-blue-50 border border-blue-100 grid grid-cols-5 gap-1 p-2">
+          <span class="bg-blue-700"></span><span class="bg-slate-900"></span><span class="bg-blue-700"></span><span></span><span class="bg-slate-900"></span>
+          <span></span><span class="bg-blue-700"></span><span></span><span class="bg-slate-900"></span><span class="bg-blue-700"></span>
+          <span class="bg-slate-900"></span><span></span><span class="bg-blue-600"></span><span class="bg-blue-700"></span><span></span>
+          <span class="bg-blue-700"></span><span class="bg-slate-900"></span><span></span><span class="bg-blue-700"></span><span class="bg-slate-900"></span>
+          <span></span><span class="bg-blue-700"></span><span class="bg-slate-900"></span><span></span><span class="bg-blue-700"></span>
+        </div>
+        <p class="text-slate-900 text-xs font-black mt-3">支付宝</p>
+      </div>
+    </div>
+    <div class="p-4 rounded-2xl bg-indigo-950/25 border border-indigo-500/20 text-left text-xs text-indigo-200 leading-relaxed">
+      说明：当前为高保真支付交互模拟。实际上线时可接入微信支付商户平台与支付宝开放平台，支付成功后自动回调并更新订单状态。
+    </div>
+    <button onclick="paySuccess()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black">模拟扫码支付成功</button>
+    <button onclick="closePay()" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">取消支付</button>
+  </div>
+</div>
+
+<script>
+const SERVICE_DATA = [
+  {
+    id:"amazon",
+    name:"亚马逊全案设计",
+    category:"Listing设计",
+    desc:"为产品定制主图、副图、A+页面和整体视觉结构，帮助卖家提升页面专业度和转化表现。",
+    audience:"正式上架、老品升级、精品运营产品",
+    cover:"https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=80",
+    packages:[
+      {id:"amz-1",name:"AI快测版",price:"199–299",pay:299,desc:"适合测款、新手、临时上架",delivery:"1–3张AI基础图",days:"1–2",revisions:"不修改 / 小改一次",note:"快速出图，低成本测试，不包含深度策划。"},
+      {id:"amz-2",name:"AI一致性基础版",price:"399–699",pay:599,desc:"适合低预算正式上架 / 批量SKU",delivery:"3–5张产品一致性图片",days:"2–3",revisions:"1次",note:"尽量保持产品外观一致，适合基础Listing使用。"},
+      {id:"amz-3",name:"标准转化版",price:"1980–2600",pay:1980,desc:"适合正式运营产品 / 中小卖家",delivery:"7张Listing图 + 基础策划方案",days:"5–7",revisions:"2次",note:"包含卖点梳理、AI出图、PS后期和页面结构设计。",hot:true},
+      {id:"amz-4",name:"进阶精品版",price:"3600–6800",pay:4800,desc:"适合成熟卖家 / 精品产品 / 老品升级",delivery:"深度策划 + 精品套图 + A+视觉方向",days:"7–10",revisions:"2–3次",note:"专人负责，结合AI、3D、渲染和人工设计完成高质量视觉输出。"},
+      {id:"amz-5",name:"专业上市全案",price:"13000元起",pay:13000,desc:"适合品牌方 / 重点新品 / 高客单价产品",delivery:"调研报告 + 建模 + 视觉方案 + 全套设计资产",days:"15–25",revisions:"项目制",note:"不是普通做图，而是新品上市视觉资产建设。"}
+    ]
+  },
+  {
+    id:"ai",
+    name:"AI快速制图",
+    category:"AI视觉",
+    desc:"基于产品图片、说明书和卖点，通过AI工具快速生成电商场景图和基础套图，适合低成本测款和批量上新。",
+    audience:"新手卖家、批量SKU、低预算测试",
+    cover:"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80",
+    packages:[
+      {id:"ai-1",name:"AI快图体验",price:"199–299",pay:299,desc:"快速看风格，临时测试",delivery:"1–3张AI基础场景图",days:"1–2",revisions:"不修改 / 小改一次",note:"不保证完全一致，不含策划。"},
+      {id:"ai-2",name:"AI一致性基础图",price:"399–699",pay:599,desc:"产品外观尽量保持一致",delivery:"3–5张AI一致性产品图",days:"2–3",revisions:"1次",note:"适合批量SKU和基础上架。"},
+      {id:"ai-3",name:"AI批量上新包",price:"999–1999",pay:1499,desc:"多SKU快速上架",delivery:"10–20张AI场景图 / 按模板批量出图",days:"3–5",revisions:"1次",note:"适合工厂型卖家批量新品测试。",hot:true}
+    ]
+  },
+  {
+    id:"photo",
+    name:"产品拍摄",
+    category:"素材生产",
+    desc:"提供深圳棚拍和福建外景拍摄服务，适合需要真实产品质感、场景素材和视频素材的客户。",
+    audience:"家居、户外、宠物、工具、消费品",
+    cover:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80",
+    packages:[
+      {id:"photo-1",name:"基础棚拍",price:"800–1500 / 款",pay:1200,desc:"白底、细节、基础角度",delivery:"基础角度图 + 细节素材",days:"3–5",revisions:"1次",note:"适合小件产品、家电、工具、消费电子。"},
+      {id:"photo-2",name:"标准棚拍",price:"2000–3500 / 款",pay:2800,desc:"场景搭建、精修、卖点素材",delivery:"主图素材 + 场景图 + 精修",days:"5–7",revisions:"2次",note:"适合正式Listing素材生产。",hot:true},
+      {id:"photo-3",name:"外景拍摄",price:"3000–10000 / 款",pay:6800,desc:"户外场景、使用场景、产品素材",delivery:"真实外景 + 场景素材",days:"7–10",revisions:"2次",note:"适合户外家具、露营用品、运动户外。"},
+      {id:"photo-4",name:"高级拍摄",price:"12000元起",pay:12000,desc:"多场景、模特、图片+视频",delivery:"多场景拍摄 + 视频素材",days:"10–15",revisions:"项目制",note:"适合品牌方和重点新品。"}
+    ]
+  },
+  {
+    id:"model",
+    name:"3D建模",
+    category:"数字资产",
+    desc:"通过照片建模或3D扫描建立产品数字资产，可长期用于渲染、动画、爆炸图和多颜色图片输出。",
+    audience:"家具、结构产品、多颜色产品、新品开发",
+    cover:"https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80",
+    packages:[
+      {id:"model-1",name:"简单小件照片建模",price:"800–1500",pay:1200,desc:"造型简单的小件产品",delivery:"基础模型 + 基础材质",days:"3–5",revisions:"1次",note:"适合结构简单、预算有限产品。"},
+      {id:"model-2",name:"中等复杂产品",price:"2000–4000",pay:3000,desc:"小家电、消费品、结构产品",delivery:"产品模型 + 材质处理 + 测试角度图",days:"5–8",revisions:"2次",note:"适合后续渲染和多角度输出。",hot:true},
+      {id:"model-3",name:"家具 / 结构产品",price:"4000–8000",pay:6000,desc:"家具、大件、组合产品",delivery:"完整模型 + 材质 + 渲染准备",days:"7–12",revisions:"2次",note:"适合户外家具和复杂结构产品。"},
+      {id:"model-4",name:"3D扫描建模",price:"1500–15000元起",pay:8000,desc:"曲面复杂、纹理复杂产品",delivery:"扫描数据 + 修模 + 材质优化",days:"7–15",revisions:"项目制",note:"适合不规则曲面、高精度商业模型。"}
+    ]
+  },
+  {
+    id:"render",
+    name:"产品渲染",
+    category:"数字资产",
+    desc:"通过3D模型生成高级白底图、场景图、细节图、结构图和多颜色图，画面统一、质感可控。",
+    audience:"家具、家居、户外、工业产品",
+    cover:"https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=900&q=80",
+    packages:[
+      {id:"render-1",name:"基础白底渲染",price:"100–300 / 张",pay:200,desc:"已有模型基础渲染",delivery:"1张白底产品渲染图",days:"1–2",revisions:"1次",note:"适合多角度、颜色变体基础输出。"},
+      {id:"render-2",name:"场景渲染",price:"300–800 / 张",pay:600,desc:"真实生活场景 / 商业场景",delivery:"1张场景渲染图",days:"2–4",revisions:"1次",note:"适合Listing和A+页面场景图。",hot:true},
+      {id:"render-3",name:"高级场景渲染",price:"800–2000 / 张",pay:1200,desc:"高端质感商业大片",delivery:"高级场景 + 精修后期",days:"3–5",revisions:"2次",note:"适合品牌级视觉和高客单价产品。"},
+      {id:"render-4",name:"全套渲染图",price:"3000–8000 / 套",pay:4800,desc:"整套亚马逊渲染图",delivery:"主图 / 副图 / 细节 / 场景 / 结构图",days:"7–10",revisions:"2次",note:"适合全套Listing渲染素材。"}
+    ]
+  },
+  {
+    id:"video",
+    name:"产品视频制作",
+    category:"视频内容",
+    desc:"提供AI视频、亚马逊Listing视频、产品广告视频、3D动画和拍摄型视频制作服务。",
+    audience:"亚马逊视频、独立站广告、TikTok短视频",
+    cover:"https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80",
+    packages:[
+      {id:"video-1",name:"AI图片动效视频",price:"500–1000",pay:800,desc:"现有图片轻量动效",delivery:"15–30秒动效视频 + 字幕 + 音效",days:"2–3",revisions:"1次",note:"适合低成本补充Listing视频。"},
+      {id:"video-2",name:"AI产品短视频",price:"1200–2500",pay:1800,desc:"脚本 + AI生成 + 剪辑",delivery:"15–30秒产品短视频",days:"3–5",revisions:"2次",note:"适合广告投放和社媒内容。"},
+      {id:"video-3",name:"亚马逊Listing视频",price:"2500–5000",pay:3500,desc:"分镜 + 剪辑 + 成片",delivery:"30秒左右Listing视频",days:"5–7",revisions:"2次",note:"适合正式运营产品页面。",hot:true},
+      {id:"video-4",name:"3D产品动画",price:"5000–15000",pay:9800,desc:"模型动画 + 渲染",delivery:"3D结构/功能动画视频",days:"10–15",revisions:"项目制",note:"适合科技产品、结构产品和高端展示。"},
+      {id:"video-5",name:"拍摄型产品视频",price:"8000–30000元起",pay:12000,desc:"拍摄 + 剪辑 + 后期",delivery:"实拍产品广告视频",days:"10–20",revisions:"项目制",note:"适合品牌方和多平台广告素材。"}
+    ]
+  },
+  {
+    id:"launch",
+    name:"新品上市视觉全案",
+    category:"品牌全案",
+    desc:"包含产品调研、竞品分析、用户痛点分析、建模、渲染、全套图设计、A+页面、视频脚本和可复用视觉资产。",
+    audience:"品牌方、重点新品、高客单价产品",
+    cover:"https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+    packages:[
+      {id:"launch-1",name:"专业上市全案",price:"13000元起",pay:13000,desc:"重点新品上市视觉资产建设",delivery:"调研报告 + 建模 + 视觉方案 + Listing图 + A+方向 + 视频脚本",days:"15–25",revisions:"项目制",note:"适合重点打造爆品的成熟团队。",hot:true},
+      {id:"launch-2",name:"品牌级深度全案",price:"30000元起",pay:30000,desc:"多平台上市视觉系统",delivery:"品牌视觉策略 + 全链路内容资产 + 多平台广告素材",days:"25–40",revisions:"项目制",note:"适合品牌方和工厂转型品牌客户。"}
+    ]
+  }
+];
+
+const CASES = [
+  {
+    title:"户外露营垫亚马逊套图设计",
+    type:"亚马逊套图",
+    category:"户外露营用品",
+    method:"AI制图 + PS后期",
+    pain:"产品卖点多但页面表达分散，材质、厚度、舒适度和使用场景没有形成转化逻辑。",
+    solution:"先从说明书拆卖点，再生成场景提示词，用AI完成户外/家居场景图，最后通过PS统一光影和文案层级。",
+    cover:"https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    title:"户外藤编沙发3D渲染项目",
+    type:"3D建模 / 产品渲染",
+    category:"户外家具",
+    method:"3D建模 + 场景渲染",
+    pain:"产品体积大、颜色多，全部实拍成本高，且难以保持统一角度和光影。",
+    solution:"建立可复用3D模型，输出多颜色、多角度、场景图、部件图和细节图，后续可持续复用。",
+    cover:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    title:"儿童计时器A+页面设计",
+    type:"亚马逊A+页面",
+    category:"儿童用品",
+    method:"策划 + AI制图 + 后期排版",
+    pain:"功能较多但产品较小，用户难以快速理解正计时、倒计时、白噪音和故事卡功能。",
+    solution:"采用儿童友好的场景化模块设计，用线稿和卡通视觉表达功能，并建立清晰A+阅读路径。",
+    cover:"https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    title:"手持真空机产品调研与套图设计",
+    type:"产品调研 / 亚马逊套图",
+    category:"厨房用品",
+    method:"调研分析 + 视觉方案 + 套图设计",
+    pain:"同类产品外观接近，卖点同质化，需要从用户偏好中找出更容易转化的视觉方向。",
+    solution:"结合用户调研、外观偏好和卖点拆解，输出视觉方向、产品定位和亚马逊套图规划。",
+    cover:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
+  }
+];
+
+let state = {
+  role:"client",
+  tab:"home",
+  adminTab:"dashboard",
+  service:"amazon",
+  currentService:null,
+  currentPackage:null,
+  uploaded:"",
+  orders:[
+    {id:"DC202606220001",service:"亚马逊全案设计",package:"标准转化版",amount:1980,pay:"已付款",status:"设计中",product:"户外便携投影仪",date:"2026-06-22 10:30"},
+    {id:"DC202606210008",service:"产品渲染",package:"高级场景渲染",amount:1200,pay:"已付款",status:"已完成",product:"人体工学机械支架",date:"2026-06-21 15:45"}
+  ],
+  cases:[...CASES]
+};
+
+function toast(msg){
+  document.getElementById("toast-text").innerText=msg;
+  const t=document.getElementById("toast");
+  t.classList.remove("hidden");
+  setTimeout(()=>t.classList.add("hidden"),3200);
+}
+
+function switchRole(role){
+  state.role=role;
+  document.getElementById("client-view").classList.toggle("hidden",role!=="client");
+  document.getElementById("admin-view").classList.toggle("hidden",role!=="admin");
+  document.getElementById("role-client").className = role==="client" ? "px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow" : "px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white";
+  document.getElementById("role-admin").className = role==="admin" ? "px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow" : "px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white";
+  role==="client" ? renderClient() : renderAdmin();
+}
+
+function setTab(tab){state.tab=tab;renderClient()}
+function setAdminTab(tab){state.adminTab=tab;renderAdmin()}
+function setService(id){state.service=id;renderClient()}
+function openBrief(serviceId, packageId){
+  const s=SERVICE_DATA.find(x=>x.id===serviceId);
+  const p=s.packages.find(x=>x.id===packageId);
+  state.currentService=s;
+  state.currentPackage=p;
+  state.uploaded="";
+  document.getElementById("brief-subtitle").innerHTML=`选购项目：<span class="text-indigo-300 font-black">${s.name} / ${p.name}</span>`;
+  document.getElementById("brief-price").innerText=`¥${p.pay}`;
+  document.getElementById("upload-state").innerText="上传产品图片、说明书、CAD/STP文件、包装图、参考图";
+  ["brief-product","brief-link","brief-points","brief-style"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("brief-modal").classList.remove("hidden");
+}
+function closeBrief(){document.getElementById("brief-modal").classList.add("hidden")}
+function mockUpload(){
+  state.uploaded="产品资料包_说明书_参考图.zip";
+  document.getElementById("upload-state").innerHTML=`<span class="text-emerald-400 font-black">✓ 已上传：${state.uploaded}</span>`;
+  toast("资料包已模拟上传，将随订单一起进入后台项目。");
+}
+function submitBrief(e){
+  e.preventDefault();
+  if(!document.getElementById("brief-product").value.trim()){toast("请填写产品名称");return}
+  closeBrief();
+  document.getElementById("pay-title").innerHTML=`${state.currentService.name} / <span class="text-indigo-300 font-black">${state.currentPackage.name}</span>`;
+  document.getElementById("pay-price").innerText=`¥${state.currentPackage.pay}`;
+  document.getElementById("pay-modal").classList.remove("hidden");
+}
+function closePay(){document.getElementById("pay-modal").classList.add("hidden")}
+function paySuccess(){
+  const n="DC"+new Date().toISOString().slice(0,10).replaceAll("-","")+Math.floor(Math.random()*9000+1000);
+  state.orders.unshift({
+    id:n,
+    service:state.currentService.name,
+    package:state.currentPackage.name,
+    amount:state.currentPackage.pay,
+    pay:"已付款",
+    status:"需求确认中",
+    product:document.getElementById("brief-product").value,
+    date:new Date().toLocaleString()
+  });
+  closePay();
+  state.tab="user";
+  renderClient();
+  toast(`支付成功，订单 ${n} 已自动生成并进入用户中心。`);
+}
+function updateOrder(id,status){
+  const o=state.orders.find(x=>x.id===id);
+  if(o){o.status=status;toast(`订单 ${id} 已更新为：${status}`);renderAdmin();}
+}
+
+function serviceCards(){
+  return SERVICE_DATA.map(s=>`
+    <div class="soft-card rounded-3xl overflow-hidden group hover:border-indigo-500/60 transition-all">
+      <div class="h-44 relative overflow-hidden">
+        <img src="${s.cover}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/10 to-transparent"></div>
+        <span class="absolute bottom-4 left-4 text-xs px-2 py-1 rounded-lg bg-indigo-600 text-white font-black">${s.category}</span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <h3 class="text-xl font-black text-white">${s.name}</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed line-clamp-3">${s.desc}</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
+          <span class="text-slate-500">适合：</span>${s.audience}
+        </div>
+        <div class="flex justify-between items-center pt-2">
+          <span class="text-xs text-slate-400">最低价 <b class="text-white">¥${s.packages[0].pay}</b> 起</span>
+          <button onclick="state.service='${s.id}';setTab('services')" class="text-xs font-black text-indigo-300 hover:text-indigo-200">查看套餐 →</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderClientNav(){
+  const nav=[
+    ["home","首页"],["services","服务项目 & 套餐"],["cases","案例中心"],["about","公司介绍"],["user","我的订单"]
+  ];
+  document.getElementById("client-nav").innerHTML=nav.map(([id,name])=>`
+    <button onclick="setTab('${id}')" class="px-3 py-2 rounded-xl text-xs font-bold transition ${
+      state.tab===id ? "bg-indigo-600 text-white" : id==="user" ? "border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/10" : "text-slate-400 hover:bg-slate-800 hover:text-white"
+    }">${name}</button>
+  `).join("");
+}
+
+function renderClient(){
+  renderClientNav();
+  const main=document.getElementById("client-main");
+  if(state.tab==="home"){
+    main.innerHTML=`
+      <div class="fade-in space-y-16">
+
+        <!-- HERO -->
+        <section class="hero-grid rounded-[2rem] soft-card p-8 md:p-12 overflow-hidden relative">
+          <div class="absolute -top-24 -right-24 h-72 w-72 bg-indigo-500/20 rounded-full blur-3xl"></div>
+          <div class="absolute -bottom-28 -left-24 h-80 w-80 bg-teal-500/10 rounded-full blur-3xl"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative">
+            <div class="lg:col-span-7 space-y-7">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-black">
+                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                跨境电商视觉内容解决方案公司
+              </div>
+
+              <h2 class="text-4xl md:text-6xl font-black leading-tight tracking-tight">
+                从产品素材到<br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-teal-300 to-orange-300">
+                  高转化视觉资产系统
+                </span>
+              </h2>
+
+              <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl">
+                美禾视觉为亚马逊、TikTok Shop、Shopify独立站和跨境品牌卖家，提供从拍摄、AI制图、3D建模、渲染、全案设计到产品视频制作的一站式视觉内容服务。我们不只是做图，而是帮助客户建立可持续复用、可批量延展、可提升转化的产品视觉资产。
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                  <p class="text-[10px] text-slate-500 uppercase tracking-widest">Service Position</p>
+                  <p class="text-sm text-white font-black mt-2">亚马逊视觉全案</p>
+                  <p class="text-xs text-slate-500 mt-1">主图 / 副图 / A+ / 视频</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                  <p class="text-[10px] text-slate-500 uppercase tracking-widest">Production</p>
+                  <p class="text-sm text-white font-black mt-2">真实拍摄 + 3D资产</p>
+                  <p class="text-xs text-slate-500 mt-1">深圳棚拍 / 福建外景 / 扫描建模</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                  <p class="text-[10px] text-slate-500 uppercase tracking-widest">AI Workflow</p>
+                  <p class="text-sm text-white font-black mt-2">AI高效制图流程</p>
+                  <p class="text-xs text-slate-500 mt-1">说明书 → 提示词 → 生图 → 精修</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3">
+                <span class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">10年亚马逊精品设计经验</span>
+                <span class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">深圳棚拍基地</span>
+                <span class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">福建外景基地</span>
+                <span class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">AI + 3D + 渲染 + 视频</span>
+              </div>
+
+              <div class="flex flex-wrap gap-4">
+                <button onclick="setTab('services')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black shadow-lg shadow-indigo-600/20">查看服务套餐</button>
+                <button onclick="setTab('cases')" class="px-6 py-3 rounded-2xl bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-200 font-black">查看案例作品</button>
+                <button onclick="state.service='launch';setTab('services')" class="px-6 py-3 rounded-2xl bg-slate-900 border border-teal-500/30 hover:border-teal-400 text-teal-200 font-black">预约新品全案</button>
+              </div>
+
+              <div class="grid grid-cols-3 gap-5 pt-5 border-t border-slate-800">
+                <div><b class="text-3xl text-white">10年+</b><p class="text-xs text-slate-500 mt-1">亚马逊设计经验</p></div>
+                <div><b class="text-3xl text-indigo-300">7类</b><p class="text-xs text-slate-500 mt-1">核心服务板块</p></div>
+                <div><b class="text-3xl text-teal-300">5档</b><p class="text-xs text-slate-500 mt-1">预算套餐分层</p></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="relative">
+                <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-teal-400 rounded-3xl blur opacity-30"></div>
+                <div class="relative bg-slate-950 border border-slate-800 rounded-3xl p-5 space-y-4">
+                  <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" class="h-64 w-full object-cover rounded-2xl border border-slate-800" />
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                      <p class="text-xs text-slate-500">主推服务</p>
+                      <h3 class="font-black text-white mt-1">标准转化版</h3>
+                      <p class="text-xs text-indigo-300 mt-1">¥1980–2600</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                      <p class="text-xs text-slate-500">高端方案</p>
+                      <h3 class="font-black text-white mt-1">新品上市全案</h3>
+                      <p class="text-xs text-teal-300 mt-1">¥13000起</p>
+                    </div>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-indigo-950/20 border border-indigo-500/20">
+                    <p class="text-xs text-indigo-200 leading-relaxed">
+                      低价服务用于快速上架和测款，中高端服务用于正式运营和转化升级，高端全案用于品牌化上市和长期视觉资产建设。
+                    </p>
+                  </div>
+                  <button onclick="state.service='amazon';setTab('services')" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black">立即选择套餐下单</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BUSINESS POSITIONING -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-1 soft-card rounded-[2rem] p-7">
+            <p class="text-xs text-indigo-300 font-black uppercase tracking-widest">Positioning</p>
+            <h2 class="text-3xl font-black text-white mt-3">不是单纯设计外包，而是电商视觉内容系统</h2>
+            <p class="text-sm text-slate-400 mt-4 leading-relaxed">
+              我们的服务覆盖产品从上市前、上架中到老品升级的完整周期。低价AI快图解决快速测试，中端标准套图解决正式运营，高端建模渲染和上市全案解决品牌质感和长期复用。
+            </p>
+          </div>
+          <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${[
+              ["客户真正需要什么？","不是单纯好看的图片，而是能帮助用户快速理解产品、降低购买犹豫、提升点击和转化的视觉内容。"],
+              ["我们交付什么？","图片、视频、模型、调研报告、视觉方案、可复用产品素材资产，而不是一次性设计文件。"],
+              ["为什么愿意付钱？","客户为省时间、省沟通成本、省重复拍摄成本、提升页面专业度和产品溢价而付费。"],
+              ["核心优势是什么？","10年亚马逊设计经验 + AI效率 + 真实拍摄 + 3D建模渲染 + 视频制作形成组合壁垒。"]
+            ].map(x=>`
+              <div class="bg-slate-950/80 border border-slate-800 rounded-3xl p-6">
+                <h3 class="text-white font-black">${x[0]}</h3>
+                <p class="text-sm text-slate-400 mt-3 leading-relaxed">${x[1]}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- CUSTOMER PAIN POINTS -->
+        <section class="soft-card rounded-[2rem] p-8">
+          <div class="flex flex-col md:flex-row justify-between gap-5 items-start md:items-end mb-8">
+            <div>
+              <p class="text-xs text-indigo-300 font-black uppercase tracking-widest">Pain Points</p>
+              <h2 class="text-3xl font-black text-white mt-2">我们解决跨境卖家的核心视觉痛点</h2>
+              <p class="text-sm text-slate-400 mt-3">不同阶段的客户问题不同，服务也必须分层，否则低价需求会拖垮高端交付。</p>
+            </div>
+            <button onclick="setTab('services')" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black">匹配服务方案</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${[
+              ["新手卖家","预算有限、需要快速上架、产品还在测款阶段。","AI快测版 / AI一致性基础版"],
+              ["工厂型卖家","SKU多、图片粗糙、缺少专业视觉体系，需要批量提升。","AI快速制图 / 产品拍摄 / 标准转化版"],
+              ["成熟运营卖家","产品已上线但页面转化弱，需要重做卖点结构和视觉表达。","标准转化版 / 进阶精品版 / 视频制作"],
+              ["精品卖家 / 品牌方","需要品牌质感、差异化表达和长期可复用视觉资产。","进阶精品版 / 建模 / 渲染 / 新品全案"],
+              ["代运营 / 服务商","有客户资源但缺稳定设计生产能力，需要白标和批量交付。","批量套餐 / 企业会员 / 长期合作"],
+              ["新品开发团队","产品未量产但要提前做上市视觉、调研和渲染素材。","专业上市全案 / 3D建模 / 调研方案"]
+            ].map(x=>`
+              <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6">
+                <h3 class="text-white font-black">${x[0]}</h3>
+                <p class="text-sm text-slate-400 mt-3 leading-relaxed">${x[1]}</p>
+                <div class="mt-5 px-3 py-2 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-200 font-bold">${x[2]}</div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- SERVICES MATRIX -->
+        <section class="space-y-8">
+          <div class="text-center max-w-3xl mx-auto">
+            <p class="text-xs text-indigo-300 font-black uppercase tracking-widest">Service Matrix</p>
+            <h2 class="text-3xl font-black text-white mt-2">七大服务板块，覆盖从低成本测试到品牌级上市</h2>
+            <p class="text-sm text-slate-400 mt-3">每个服务都可以单独购买，也可以组合为完整项目，方便客户根据预算和产品阶段选择。</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${serviceCards()}</div>
+        </section>
+
+        <!-- PACKAGES GUIDE -->
+        <section class="soft-card rounded-[2rem] p-8">
+          <div class="text-center mb-8">
+            <p class="text-xs text-indigo-300 font-black uppercase tracking-widest">Packages</p>
+            <h2 class="text-3xl font-black text-white mt-2">全案设计价格分层，让客户自动选择预算</h2>
+            <p class="text-sm text-slate-400 mt-3">低价款不要叫全案，高端款不要和低价款放在同一种认知里。网站要帮助客户理解不同价格解决不同问题。</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            ${[
+              ["AI快测版","199–299","测款、新手、临时上架","1–3张AI基础图"],
+              ["AI一致性基础版","399–699","低预算正式上架、批量SKU","3–5张产品一致性图片"],
+              ["标准转化版","1980–2600","中小卖家正式运营","7张Listing图 + 基础策划"],
+              ["进阶精品版","3600–6800","成熟卖家、精品产品","深度策划 + 精品套图 + A+方向"],
+              ["专业上市全案","13000起","品牌方、重点新品","调研 + 建模 + 视觉方案 + 全套资产"]
+            ].map((x,i)=>`
+              <div class="relative bg-slate-950 border ${i===2 ? "border-indigo-500 ring-2 ring-indigo-500/30" : "border-slate-800"} rounded-3xl p-5">
+                ${i===2 ? '<span class="absolute -top-3 right-4 text-[10px] bg-indigo-600 text-white px-2 py-1 rounded-full font-black">主推</span>' : ""}
+                <h3 class="text-white font-black">${x[0]}</h3>
+                <p class="text-2xl text-white font-black mt-4">¥${x[1]}</p>
+                <p class="text-xs text-slate-500 mt-3">${x[2]}</p>
+                <p class="text-xs text-indigo-200 mt-4 leading-relaxed">${x[3]}</p>
+              </div>
+            `).join("")}
+          </div>
+          <div class="text-center mt-8">
+            <button onclick="state.service='amazon';setTab('services')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black">查看完整套餐详情</button>
+          </div>
+        </section>
+
+        <!-- CORE ADVANTAGES -->
+        <section class="space-y-8">
+          <div class="text-center">
+            <p class="text-xs text-indigo-300 font-black uppercase tracking-widest">Advantages</p>
+            <h2 class="text-3xl font-black text-white mt-2">为什么客户应该选择美禾视觉？</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${[
+              ["10年亚马逊设计经验","长期服务跨境电商客户，熟悉亚马逊主图、副图、A+页面、产品视频和Listing转化逻辑。"],
+              ["真实拍摄能力","深圳棚拍和福建外景基地，可以为客户提供真实可信的产品素材，不局限于AI生成。"],
+              ["AI高效制图流程","通过说明书、产品卖点和参考图快速生成提示词，再结合AI工具和人工后期完成输出。"],
+              ["3D建模与渲染能力","支持照片建模、3D扫描、产品渲染和多颜色输出，适合长期运营和多场景复用。"],
+              ["价格分层清晰","从低价测试到高端全案，不同预算客户进入不同服务边界，避免低价拖垮精品交付。"],
+              ["订单流程可视化","客户可在线选择服务、提交需求、扫码支付，并在用户中心查看订单和项目进度。"]
+            ].map((x,i)=>`
+              <div class="soft-card rounded-3xl p-6">
+                <div class="h-11 w-11 rounded-2xl bg-indigo-500/15 text-indigo-300 grid place-items-center font-black mb-5">0${i+1}</div>
+                <h3 class="text-white font-black">${x[0]}</h3>
+                <p class="text-sm text-slate-400 mt-3 leading-relaxed">${x[1]}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- CASE PREVIEW -->
+        <section class="soft-card rounded-[2rem] p-8">
+          <div class="flex flex-col md:flex-row justify-between gap-5 items-start md:items-end mb-8">
+            <div>
+              <p class="text-xs text-indigo-300 font-black uppercase tracking-widest">Cases</p>
+              <h2 class="text-3xl font-black text-white mt-2">精选案例展示</h2>
+              <p class="text-sm text-slate-400 mt-3">不只展示图片，还展示客户痛点、解决方案和制作方式，让客户理解专业价值。</p>
+            </div>
+            <button onclick="setTab('cases')" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black">查看全部案例</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            ${state.cases.slice(0,4).map(c=>`
+              <div class="bg-slate-950 border border-slate-800 rounded-3xl overflow-hidden">
+                <img src="${c.cover}" class="h-40 w-full object-cover" />
+                <div class="p-4">
+                  <span class="text-[10px] text-indigo-300 font-black">${c.type}</span>
+                  <h3 class="text-sm text-white font-black mt-2 line-clamp-2">${c.title}</h3>
+                  <p class="text-xs text-slate-500 mt-2 line-clamp-2">${c.solution}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- WORKFLOW -->
+        <section class="soft-card rounded-[2rem] p-8">
+          <div class="text-center mb-8">
+            <p class="text-xs text-indigo-300 font-black uppercase tracking-widest">Workflow</p>
+            <h2 class="text-3xl font-black text-white mt-2">6步完成从需求到交付</h2>
+            <p class="text-sm text-slate-400 mt-3">将原本混乱的设计沟通变成标准化订单流程，降低沟通成本，提高交付效率。</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
+            ${[
+              ["提交需求","填写产品信息、上传图片、说明书、竞品链接。"],
+              ["确认方案","确认服务版本、交付内容、视觉方向、周期和报价。"],
+              ["扫码付款","支持微信/支付宝扫码，支付后自动生成订单。"],
+              ["开始制作","后台分配负责人，进入策划、AI、拍摄或3D流程。"],
+              ["初稿确认","客户在订单页查看初稿，提交修改意见。"],
+              ["最终交付","确认后交付最终文件，订单归档，可下载资料。"]
+            ].map((x,i)=>`
+              <div class="bg-slate-950 border border-slate-800 rounded-3xl p-5">
+                <span class="text-2xl text-indigo-400/40 font-black">0${i+1}</span>
+                <h3 class="text-white font-black mt-4">${x[0]}</h3>
+                <p class="text-xs text-slate-500 mt-3 leading-relaxed">${x[1]}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="relative overflow-hidden rounded-[2rem] p-8 md:p-12 bg-gradient-to-br from-indigo-600 via-slate-900 to-teal-700 border border-indigo-400/20">
+          <div class="absolute -right-20 -top-20 h-72 w-72 bg-white/10 rounded-full blur-3xl"></div>
+          <div class="relative max-w-3xl">
+            <p class="text-xs text-indigo-100 font-black uppercase tracking-widest">Start Your Project</p>
+            <h2 class="text-3xl md:text-4xl font-black text-white mt-3">准备开始你的产品视觉项目？</h2>
+            <p class="text-sm text-indigo-100 mt-4 leading-relaxed">
+              提交产品资料，我们会根据你的预算、产品阶段和销售平台，为你推荐合适的视觉服务方案。无论是200元级AI快测，还是13000元级新品上市全案，都有清晰的交付边界。
+            </p>
+            <div class="flex flex-wrap gap-4 mt-7">
+              <button onclick="setTab('services')" class="px-6 py-3 rounded-2xl bg-white text-indigo-700 hover:bg-indigo-50 font-black">立即选择套餐</button>
+              <button onclick="setTab('cases')" class="px-6 py-3 rounded-2xl bg-white/10 border border-white/20 hover:bg-white/15 text-white font-black">先看案例</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  if(state.tab==="services"){
+    const s=SERVICE_DATA.find(x=>x.id===state.service);
+    main.innerHTML=`
+      <div class="fade-in space-y-8">
+        <div class="text-center">
+          <h2 class="text-3xl md:text-4xl font-black text-white">服务项目 & 套餐价格</h2>
+          <p class="text-sm text-slate-400 mt-3">服务项目和套餐严格按公司当前规划整理，适合直接作为网站正式报价结构。</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <aside class="lg:col-span-3 space-y-3">
+            <p class="text-[10px] text-slate-500 uppercase tracking-widest font-black">服务项目</p>
+            ${SERVICE_DATA.map(item=>`
+              <button onclick="setService('${item.id}')" class="w-full p-4 rounded-2xl border text-left transition ${
+                state.service===item.id ? "bg-indigo-600/10 border-indigo-500 text-white" : "bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
+              }">
+                <div class="flex justify-between gap-3">
+                  <div>
+                    <div class="text-sm font-black">${item.name}</div>
+                    <div class="text-[10px] opacity-70 mt-1">${item.category}</div>
+                  </div>
+                  <div>›</div>
+                </div>
+              </button>
+            `).join("")}
+          </aside>
+          <section class="lg:col-span-9 space-y-6">
+            <div class="soft-card rounded-3xl p-6 flex flex-col md:flex-row gap-5 justify-between items-start">
+              <div>
+                <span class="px-2 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-xs text-indigo-300 font-black">${s.category}</span>
+                <h3 class="text-2xl font-black text-white mt-3">${s.name}</h3>
+                <p class="text-sm text-slate-400 mt-2 leading-relaxed max-w-2xl">${s.desc}</p>
+                <p class="text-xs text-slate-500 mt-3">适合客户：<span class="text-slate-300">${s.audience}</span></p>
+              </div>
+              <img src="${s.cover}" class="h-24 w-44 rounded-2xl object-cover border border-slate-800" />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${s.packages.map(p=>`
+                <div class="relative soft-card rounded-3xl p-6 flex flex-col justify-between ${p.hot ? "ring-2 ring-indigo-500/60" : ""}">
+                  ${p.hot ? '<span class="absolute -top-3 right-5 text-[10px] bg-indigo-600 text-white px-2 py-1 rounded-full font-black">主推套餐</span>' : ""}
+                  <div class="space-y-4">
+                    <div>
+                      <h4 class="text-xl font-black text-white">${p.name}</h4>
+                      <p class="text-xs text-slate-400 mt-2">${p.desc}</p>
+                    </div>
+                    <div class="border-y border-slate-800 py-4">
+                      <span class="text-xs text-slate-500">价格</span>
+                      <div class="text-3xl font-black text-white mt-1">¥${p.price}</div>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                      <li>✓ 交付内容：<b class="text-white">${p.delivery}</b></li>
+                      <li>✓ 交付周期：<b class="text-white">${p.days} 工作日</b></li>
+                      <li>✓ 修改规则：<b class="text-white">${p.revisions}</b></li>
+                      <li>✓ 服务说明：<span class="text-slate-400">${p.note}</span></li>
+                    </ul>
+                  </div>
+                  <button onclick="openBrief('${s.id}','${p.id}')" class="${p.hot ? "bg-indigo-600 hover:bg-indigo-500 text-white" : "bg-slate-800 hover:bg-slate-700 text-slate-200"} w-full py-3 rounded-2xl mt-6 text-xs font-black">提交简报并下单</button>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      </div>
+    `;
+  }
+
+  if(state.tab==="cases"){
+    main.innerHTML=`
+      <div class="fade-in space-y-8">
+        <div class="flex flex-col md:flex-row justify-between gap-4 items-start md:items-end border-b border-slate-800 pb-6">
+          <div>
+            <h2 class="text-3xl font-black text-white">案例中心</h2>
+            <p class="text-sm text-slate-400 mt-2">案例按照客户痛点、解决方案和制作方式展示，帮助客户快速判断你们的专业能力。</p>
+          </div>
+          <button onclick="state.service='amazon';setTab('services')" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs">咨询同款案例</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${state.cases.map(c=>`
+            <div class="soft-card rounded-3xl overflow-hidden">
+              <img src="${c.cover}" class="h-64 w-full object-cover" />
+              <div class="p-6 space-y-4">
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 text-[10px] font-black">${c.type}</span>
+                  <span class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black">${c.category}</span>
+                </div>
+                <h3 class="text-xl font-black text-white">${c.title}</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  <div class="p-4 rounded-2xl bg-rose-950/20 border border-rose-500/20">
+                    <b class="text-rose-300">客户痛点</b>
+                    <p class="text-slate-400 mt-2 leading-relaxed">${c.pain}</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/20">
+                    <b class="text-emerald-300">解决方案</b>
+                    <p class="text-slate-400 mt-2 leading-relaxed">${c.solution}</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-500">制作方式：<span class="text-slate-300">${c.method}</span></p>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  if(state.tab==="about"){
+    main.innerHTML=`
+      <div class="fade-in max-w-5xl mx-auto space-y-10">
+        <div class="text-center">
+          <h2 class="text-3xl md:text-4xl font-black text-white">公司介绍</h2>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">我们不是单一设计外包，而是为跨境电商卖家提供从产品素材生产、数字资产建设、AI视觉生成、精品设计到视频内容制作的一站式服务。</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="soft-card rounded-3xl p-7">
+            <div class="h-12 w-12 rounded-2xl bg-indigo-600/20 text-indigo-300 grid place-items-center font-black mb-5">深</div>
+            <h3 class="text-xl font-black text-white">深圳棚拍基地</h3>
+            <p class="text-sm text-slate-400 mt-3 leading-relaxed">适合小件产品、家电、工具、宠物用品、消费电子和配件类产品。提供白底图、细节图、基础角度图、场景搭建与视频素材。</p>
+          </div>
+          <div class="soft-card rounded-3xl p-7">
+            <div class="h-12 w-12 rounded-2xl bg-teal-600/20 text-teal-300 grid place-items-center font-black mb-5">福</div>
+            <h3 class="text-xl font-black text-white">福建外景拍摄基地</h3>
+            <p class="text-sm text-slate-400 mt-3 leading-relaxed">适合户外家具、露营用品、庭院用品、运动户外、园艺类产品，能提供真实场景、模特使用场景和视频素材。</p>
+          </div>
+        </div>
+        <div class="soft-card rounded-3xl p-8">
+          <h3 class="text-xl font-black text-white text-center">核心能力结构</h3>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mt-7">
+            ${["真实拍摄","AI制图流程","3D扫描建模","产品渲染","产品视频制作"].map((x,i)=>`
+              <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 text-center">
+                <span class="text-xs text-indigo-300 font-black">0${i+1}</span>
+                <p class="text-sm text-white font-black mt-3">${x}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if(state.tab==="user"){
+    main.innerHTML=`
+      <div class="fade-in space-y-8">
+        <div class="soft-card rounded-3xl p-7 flex flex-col md:flex-row justify-between gap-5 items-start md:items-center">
+          <div class="flex gap-4 items-center">
+            <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-teal-400 text-slate-950 grid place-items-center font-black text-2xl">V</div>
+            <div>
+              <h2 class="text-xl font-black text-white">深圳跨境卖家客户</h2>
+              <p class="text-xs text-slate-400 mt-1">会员等级：<span class="text-indigo-300 font-black">金牌会员</span> · 支持查看订单、项目进度和交付文件</p>
+            </div>
+          </div>
+          <button onclick="setTab('services')" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs">继续下单</button>
+        </div>
+        <div class="space-y-4">
+          <h3 class="text-2xl font-black text-white">我的订单</h3>
+          ${state.orders.map(o=>`
+            <div class="soft-card rounded-3xl p-6 space-y-4">
+              <div class="flex flex-col md:flex-row justify-between gap-3 border-b border-slate-800 pb-4">
+                <div><span class="text-xs text-slate-500">订单号</span><p class="font-mono font-black text-white">${o.id}</p></div>
+                <div class="flex gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/20 text-emerald-300 text-xs font-black">${o.pay}</span>
+                  <span class="px-3 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/20 text-indigo-300 text-xs font-black">${o.status}</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                <div><span class="text-xs text-slate-500">产品</span><p class="text-white font-bold mt-1">${o.product}</p></div>
+                <div><span class="text-xs text-slate-500">服务</span><p class="text-white font-bold mt-1">${o.service}</p></div>
+                <div><span class="text-xs text-slate-500">套餐</span><p class="text-white font-bold mt-1">${o.package}</p></div>
+                <div><span class="text-xs text-slate-500">金额</span><p class="text-white font-bold mt-1">¥${o.amount}</p></div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800">
+                <button onclick="toast('已打开与项目负责人的沟通窗口')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-bold">沟通设计师</button>
+                <button ${o.status!=="已完成" ? "disabled" : ""} onclick="toast('交付包下载已开始')" class="px-4 py-2 rounded-xl ${o.status==="已完成" ? "bg-indigo-600 hover:bg-indigo-500 text-white" : "bg-slate-900 text-slate-600"} text-xs font-bold">下载交付文件</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+}
+
+function renderAdmin(){
+  document.getElementById("admin-nav").innerHTML=[
+    ["dashboard","数据看板"],["orders","订单管理"],["services","服务套餐管理"],["cases","案例管理"]
+  ].map(([id,name])=>`
+    <button onclick="setAdminTab('${id}')" class="px-3 py-2 rounded-xl text-xs font-black ${state.adminTab===id ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"}">${name}</button>
+  `).join("");
+  const main=document.getElementById("admin-main");
+
+  if(state.adminTab==="dashboard"){
+    main.innerHTML=`
+      <div class="fade-in space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          ${[
+            ["今日成交额","¥"+state.orders.reduce((a,b)=>a+b.amount,0),"text-indigo-300"],
+            ["待处理订单",state.orders.filter(o=>o.status==="需求确认中").length+" 个","text-amber-300"],
+            ["制作中项目",state.orders.filter(o=>["设计中","策划中","需求确认中"].includes(o.status)).length+" 个","text-blue-300"],
+            ["已完成订单",state.orders.filter(o=>o.status==="已完成").length+" 个","text-emerald-300"]
+          ].map(x=>`
+            <div class="soft-card rounded-3xl p-6">
+              <p class="text-xs text-slate-500">${x[0]}</p>
+              <p class="text-3xl font-black ${x[2]} mt-2">${x[1]}</p>
+              <p class="text-[10px] text-slate-600 mt-2">系统自动统计，仅用于运营看板演示</p>
+            </div>
+          `).join("")}
+        </div>
+        <div class="soft-card rounded-3xl p-7">
+          <h3 class="text-xl font-black text-white">主力服务结构</h3>
+          <div class="space-y-4 mt-6">
+            ${SERVICE_DATA.slice(0,6).map((s,i)=>`
+              <div>
+                <div class="flex justify-between text-xs mb-2"><span class="text-slate-300 font-bold">${s.name}</span><span class="text-slate-500">${s.packages.length} 个套餐</span></div>
+                <div class="h-2 bg-slate-950 rounded-full overflow-hidden"><div class="h-full bg-indigo-500 rounded-full" style="width:${85-i*9}%"></div></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if(state.adminTab==="orders"){
+    main.innerHTML=`
+      <div class="fade-in space-y-5">
+        <div class="p-4 rounded-2xl bg-indigo-950/20 border border-indigo-500/20 text-xs text-indigo-200">后台可调整订单状态，前台“我的订单”会同步显示。</div>
+        ${state.orders.map(o=>`
+          <div class="soft-card rounded-3xl p-6 space-y-4">
+            <div class="flex flex-col md:flex-row justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <p class="text-xs text-slate-500">订单号</p>
+                <h3 class="font-mono font-black text-white">${o.id}</h3>
+              </div>
+              <div class="flex gap-2"><span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-black">${o.pay}</span><span class="px-3 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-black">${o.status}</span></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 text-sm">
+              <div><span class="text-xs text-slate-500">产品</span><p class="text-white font-bold">${o.product}</p></div>
+              <div><span class="text-xs text-slate-500">服务</span><p class="text-white font-bold">${o.service}</p></div>
+              <div><span class="text-xs text-slate-500">套餐</span><p class="text-white font-bold">${o.package}</p></div>
+              <div><span class="text-xs text-slate-500">金额</span><p class="text-white font-bold">¥${o.amount}</p></div>
+              <div><span class="text-xs text-slate-500">时间</span><p class="text-white font-bold">${o.date}</p></div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800">
+              ${["需求确认中","策划中","设计中","初稿已提交","已完成"].map(x=>`<button onclick="updateOrder('${o.id}','${x}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-bold">${x}</button>`).join("")}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  if(state.adminTab==="services"){
+    main.innerHTML=`
+      <div class="fade-in space-y-6">
+        <div class="flex justify-between items-end border-b border-slate-800 pb-6">
+          <div><h3 class="text-2xl font-black text-white">服务套餐管理</h3><p class="text-xs text-slate-400 mt-2">当前套餐按公司规划固定整理，可作为正式报价后台基础。</p></div>
+        </div>
+        ${SERVICE_DATA.map(s=>`
+          <div class="soft-card rounded-3xl p-6">
+            <div class="flex flex-col md:flex-row justify-between gap-4">
+              <div><h4 class="text-xl font-black text-white">${s.name}</h4><p class="text-xs text-slate-400 mt-1">${s.desc}</p></div>
+              <span class="self-start px-2 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/20 text-xs font-black">${s.category}</span>
+            </div>
+            <div class="overflow-x-auto mt-5">
+              <table class="w-full text-xs">
+                <thead class="text-slate-500 border-b border-slate-800">
+                  <tr><th class="text-left py-3">套餐</th><th class="text-left py-3">价格</th><th class="text-left py-3">交付</th><th class="text-left py-3">周期</th><th class="text-left py-3">修改</th></tr>
+                </thead>
+                <tbody>
+                  ${s.packages.map(p=>`
+                    <tr class="border-b border-slate-800/60">
+                      <td class="py-3 text-white font-bold">${p.name}</td>
+                      <td class="py-3 text-indigo-300 font-bold">¥${p.price}</td>
+                      <td class="py-3 text-slate-300">${p.delivery}</td>
+                      <td class="py-3 text-slate-400">${p.days}工作日</td>
+                      <td class="py-3 text-slate-400">${p.revisions}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  if(state.adminTab==="cases"){
+    main.innerHTML=`
+      <div class="fade-in grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <form onsubmit="addCase(event)" class="lg:col-span-5 soft-card rounded-3xl p-6 space-y-4 text-xs">
+          <h3 class="text-xl font-black text-white">新增案例</h3>
+          <input id="new-title" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white" placeholder="案例标题" />
+          <input id="new-type" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white" placeholder="案例类型，如：亚马逊套图" />
+          <input id="new-cover" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white" placeholder="封面图URL" value="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80" />
+          <textarea id="new-pain" required rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white" placeholder="客户痛点"></textarea>
+          <textarea id="new-solution" required rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white" placeholder="解决方案"></textarea>
+          <button class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black">发布案例</button>
+        </form>
+        <div class="lg:col-span-7 space-y-4">
+          ${state.cases.map((c,i)=>`
+            <div class="soft-card rounded-3xl p-5 flex gap-4">
+              <img src="${c.cover}" class="h-20 w-28 rounded-2xl object-cover border border-slate-800" />
+              <div class="flex-1 min-w-0">
+                <h4 class="text-white font-black truncate">${c.title}</h4>
+                <p class="text-xs text-slate-500 mt-1">${c.type} / ${c.category}</p>
+                <p class="text-xs text-slate-400 line-clamp-2 mt-2">${c.solution}</p>
+              </div>
+              <button onclick="deleteCase(${i})" class="text-rose-400 text-xs font-black">下架</button>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+}
+function addCase(e){
+  e.preventDefault();
+  state.cases.unshift({
+    title:document.getElementById("new-title").value,
+    type:document.getElementById("new-type").value||"案例",
+    category:"新增案例",
+    method:"后台发布",
+    pain:document.getElementById("new-pain").value,
+    solution:document.getElementById("new-solution").value,
+    cover:document.getElementById("new-cover").value
+  });
+  toast("案例已发布到前台案例中心。");
+  renderAdmin();
+}
+function deleteCase(i){
+  state.cases.splice(i,1);
+  toast("案例已下架。");
+  renderAdmin();
+}
+
+renderClient();
+</script>
+</body>
+</html>
